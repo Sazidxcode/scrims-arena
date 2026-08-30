@@ -14,6 +14,8 @@
         width: 100%;
         padding: 10px 8%;
         display: flex;
+        position: fixed;
+        top: 0px;
         justify-content: space-between;
         align-items: center;
         background: #111;
