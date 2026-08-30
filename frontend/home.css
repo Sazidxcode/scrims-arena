@@ -1,0 +1,972 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #343434;
+  height: 100%;
+  width: 100%;
+}
+
+/* nav-bar started from here  */
+
+.navbar {
+  height: 70px;
+  width: 100%;
+  position: fixed;
+  top: 0px;
+  background-color: rgba(0, 0, 0, 0.774);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  padding-left: 15px;
+}
+.navbar img {
+  height: 90%;
+}
+.coins {
+  height: 90%;
+  width: 28%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.coin {
+  height: 50%;
+  width: 48%;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+  padding: 0;
+}
+.coin-1 i {
+  color: rgb(209, 209, 19);
+  font-size: 32px;
+}
+.coin-1 span {
+  color: whitesmoke;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.coins .wallet {
+  color: whitesmoke;
+  font-size: 28px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0px;
+  height: 80px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+/* ================================
+        HERO SECTION
+================================ */
+
+.hero-section {
+  position: relative;
+
+  width: 100%;
+
+  height: 280px;
+
+  margin-top: 70px;
+
+  overflow: hidden;
+
+  background: #111;
+}
+
+/* ================================
+        IMAGE SLIDER
+================================ */
+
+.hero-slider {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  transition: opacity 0.8s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* ================================
+        DARK OVERLAY
+================================ */
+
+.hero-overlay {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.88) 0%,
+
+    rgba(0, 0, 0, 0.7) 38%,
+
+    rgba(0, 0, 0, 0.25) 70%,
+
+    rgba(0, 0, 0, 0.1) 100%
+  );
+
+  z-index: 1;
+}
+
+/* Bottom darkness */
+
+.hero-overlay::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 40%;
+
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+}
+
+/* ================================
+        HERO CONTENT
+================================ */
+
+.hero-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  padding-left: 35px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+/* ================================
+        HERO TAG
+================================ */
+
+.hero-tag {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: #ffd000;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+
+  margin-bottom: 5px;
+}
+
+.hero-tag i {
+  font-size: 13px;
+
+  filter: drop-shadow(0 0 5px rgba(255, 208, 0, 0.8));
+}
+
+/* ================================
+        HERO TITLE
+================================ */
+
+.hero-content h1 {
+  color: white;
+
+  font-size: 25px;
+
+  font-weight: 900;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.5px;
+
+  margin-bottom: 8px;
+
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content h1 span {
+  color: #ffd000;
+
+  text-shadow:
+    0 0 8px rgba(255, 208, 0, 0.4),
+    0 3px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ================================
+        DESCRIPTION
+================================ */
+
+.hero-content p {
+  width: 63%;
+
+  color: rgba(255, 255, 255, 0.918);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+
+  margin-bottom: 13px;
+}
+
+/* ================================
+        BUTTON CONTAINER
+================================ */
+
+.hero-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+/* ================================
+        JOIN MATCH BUTTON
+================================ */
+
+.join-match-btn {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  height: 35px;
+
+  padding: 0 11px;
+
+  background: #ffd000;
+
+  color: black;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+
+  font-weight: bolder;
+
+  border-radius: 5px;
+
+  box-shadow: 0 3px 10px rgba(255, 208, 0, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.join-match-btn i {
+  font-size: 16px;
+}
+
+.join-match-btn:active {
+  transform: scale(0.92);
+
+  box-shadow: 0 1px 5px rgba(255, 208, 0, 0.3);
+}
+
+/* ================================
+        EXPLORE BUTTON
+================================ */
+
+.explore-btn {
+  display: flex;
+
+  align-items: center;
+
+  gap: 3px;
+
+  height: 30px;
+
+  color: white;
+
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  font-weight: 900;
+}
+
+.explore-btn i {
+  font-size: 14px;
+
+  transition: transform 0.2s ease;
+}
+
+.explore-btn:active i {
+  transform: translateX(4px);
+}
+
+/* ================================
+        SLIDER DOTS
+================================ */
+
+.slider-dots {
+  position: absolute;
+
+  z-index: 3;
+
+  bottom: 10px;
+
+  left: 190px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.dot {
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.5);
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.dot.active {
+  width: 16px;
+
+  border-radius: 10px;
+
+  background: #ffd000;
+
+  box-shadow: 0 0 6px rgba(255, 208, 0, 0.6);
+}
+
+
+ /* modes section started from here  */
+
+ /* =========================================
+            MODES SECTION
+========================================= */
+
+.modes-container{
+
+    width: 100%;
+
+    padding: 18px 0 20px 0;
+
+    background: #0b0b0b;
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================
+            SECTION HEADER
+========================================= */
+
+.modes-header{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    margin-bottom: 14px;
+
+}
+
+
+.modes-header h2{
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+.modes-header h2::before{
+
+    content: "";
+
+    display: inline-block;
+
+    width: 3px;
+
+    height: 14px;
+
+    background: #ffd000;
+
+    margin-right: 7px;
+
+    vertical-align: -2px;
+
+}
+
+
+.modes-header span{
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8f8f8f;
+
+    font-size: 8px;
+
+}
+
+
+.view-all-modes{
+
+    display: flex;
+
+    align-items: center;
+
+    color: #ffd000;
+
+    text-decoration: none;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+}
+
+
+.view-all-modes i{
+
+    font-size: 15px;
+
+}
+
+
+/* =========================================
+            HORIZONTAL SLIDER
+========================================= */
+
+.modes-slider{
+
+    width: 100%;
+
+    display: flex;
+
+    gap: 10px;
+
+    overflow-x: auto;
+
+    padding:
+
+        0 16px
+        10px
+        16px
+        16px;
+    margin-left: 10px;
+
+    scroll-snap-type: x mandatory;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+
+}
+
+
+.modes-slider::-webkit-scrollbar{
+
+    display: none;
+
+}
+
+
+/* =========================================
+            MODE CARD
+========================================= */
+
+.mode-card{
+
+    position: relative;
+
+    flex: 0 0 145px;
+
+    height: 220px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    scroll-snap-align: start;
+
+    transition:
+
+        transform 0.25s ease,
+        border 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+/* Card Click Animation */
+
+.mode-card:active{
+
+    transform: scale(0.96);
+
+}
+
+
+/* =========================================
+            CARD IMAGE
+========================================= */
+
+.mode-card img{
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+
+        transform 0.5s ease;
+
+}
+
+
+.mode-card:active img{
+
+    transform: scale(1.06);
+
+}
+
+
+/* =========================================
+            IMAGE OVERLAY
+========================================= */
+
+.mode-overlay{
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(0,0,0,0.05) 0%,
+
+            rgba(0,0,0,0.20) 35%,
+
+            rgba(0,0,0,0.95) 100%
+
+        );
+
+}
+
+
+/* =========================================
+            MODE CONTENT
+========================================= */
+
+.mode-content{
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 0;
+
+    bottom: 0;
+
+    width: 100%;
+
+    padding: 13px;
+
+}
+
+
+/* Mode Number */
+
+.mode-number{
+
+    position: absolute;
+
+    top: -145px;
+
+    right: 12px;
+
+    color: rgba(255,255,255,0.5);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* Mode Title */
+
+.mode-content h3{
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+    line-height: 0.95;
+
+    letter-spacing: -0.5px;
+
+    margin-bottom: 7px;
+
+    text-shadow:
+
+        0 3px 7px
+        rgba(0,0,0,0.9);
+
+}
+
+
+/* Description */
+
+.mode-content p{
+
+    min-height: 27px;
+
+    color: rgba(255,255,255,0.68);
+
+    font-size: 8px;
+
+    line-height: 1.4;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+            PLAY MODE BUTTON
+========================================= */
+
+.play-mode{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    height: 27px;
+
+    padding: 0 8px;
+
+    background: rgba(0,0,0,0.55);
+
+    border:
+
+        1px solid
+        rgba(255,255,255,0.15);
+
+    border-radius: 5px;
+
+}
+
+
+.play-mode span{
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    color: #ffd000;
+
+}
+
+
+.play-mode i{
+
+    color: #ffd000;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+            MODE COLORS
+========================================= */
+
+
+/* Battle Royale */
+
+.br-card{
+
+    border-color:
+
+        rgba(255,208,0,0.55);
+
+}
+
+
+.br-card .mode-content h3{
+
+    color: #ffd000;
+
+}
+
+
+.br-card{
+
+    box-shadow:
+
+        0 0 12px
+        rgba(255,208,0,0.12);
+
+}
+
+
+/* CS Mode */
+
+.cs-card{
+
+    border-color:
+
+        rgba(0,136,255,0.45);
+
+}
+
+
+.cs-card .mode-content h3{
+
+    color: #55aeff;
+
+}
+
+
+/* CS Headshot */
+
+.headshot-card{
+
+    border-color:
+
+        rgba(255,60,40,0.45);
+
+}
+
+
+.headshot-card .mode-content h3{
+
+    color: #ff5a43;
+
+}
+
+
+/* Lone Wolf */
+
+.lonewolf-card{
+
+    border-color:
+
+        rgba(145,70,255,0.45);
+
+}
+
+
+.lonewolf-card .mode-content h3{
+
+    color: #ad79ff;
+
+}
+
+
+/* Lone Wolf Headshot */
+
+.wolf-headshot-card{
+
+    border-color:
+
+        rgba(0,210,160,0.45);
+
+}
+
+
+.wolf-headshot-card .mode-content h3{
+
+    color: #42e8bd;
+
+}
+
+/* // footer started from here  */
+
+.icon-container {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+}
+.icon-container i {
+  font-size: 28px;
+  font-weight: 100;
+}
+.icon-container span {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.icon-container {
+  position: relative;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Active yellow color */
+.icon-container.active {
+  color: #ffd000;
+}
+
+/* Click animation */
+.icon-container.active i {
+  animation: iconPop 0.35s ease;
+}
+
+/* Animated underline */
+.icon-container::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 0;
+  height: 3px;
+  background: #ffd000;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.icon-container.active::after {
+  width: 35px;
+}
+
+/* Icon pop animation */
+@keyframes iconPop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25) translateY(-3px);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Icon shadow */
+.icon-container i {
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* Normal subtle shadow */
+.icon-container i {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Active yellow glow */
+.icon-container.active i {
+  filter: drop-shadow(0 0 4px rgba(255, 208, 0, 0.5))
+    drop-shadow(0 0 2px rgba(255, 208, 0, 0.5));
+}
+
+/* Active text slight glow */
+.icon-container.active span {
+  text-shadow: 0 0 3px rgba(255, 208, 0, 0.5);
+}
