@@ -48,8 +48,7 @@
 
     .hero {
         background-image: url("image/scrims.png");
-        background-size: cover;
-        background-repeat: no-repeat;
+        background-size:  cover;
         min-height: 80vh;
         padding: 80px 8%;
         display: flex;
@@ -223,6 +222,7 @@
         }
 
         .hero {
+            background-image: url("image/squad.jpeg");
             background-size: cover;
             background-repeat: no-repeat;
             padding: 60px 5%;
