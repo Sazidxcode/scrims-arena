@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Wallet - Scrims Arena</title>
+
+
+    <!-- WALLET CSS -->
+
+    <link
+        rel="stylesheet"
+        href="wallet.css"
+    >
+
+
+    <!-- REMIX ICONS -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+            NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+
+        <img
+            src="image/logo.png"
+            alt="Scrims Arena"
+            class="logo"
+        >
+
+
+        <div class="coins">
+
+
+            <div class="coin">
+
+                <i class="ri-money-dollar-circle-fill"></i>
+
+                <span id="navBalance">
+                    250
+                </span>
+
+            </div>
+
+
+            <i
+                class="ri-wallet-line wallet"
+            ></i>
+
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =========================
+            PAGE HEADER
+    ========================== -->
+
+    <section class="wallet-header">
+
+
+        <div class="title-row">
+
+            <span class="title-line"></span>
+
+            <div>
+
+                <h1>MY WALLET</h1>
+
+                <p>
+                    Manage your balance and winnings
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            WALLET BALANCE
+    ========================== -->
+
+    <section class="wallet-balance-section">
+
+
+        <!-- MAIN BALANCE CARD -->
+
+        <div class="wallet-main-card">
+
+
+            <div class="wallet-card-glow"></div>
+
+
+            <div class="balance-card-title">
+
+                <span>
+                    TOTAL AVAILABLE BALANCE
+                </span>
+
+                <i class="ri-wallet-3-line"></i>
+
+            </div>
+
+
+            <h2 id="totalBalance">
+                ₹250
+            </h2>
+
+
+            <p>
+                Balance available in your account
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =========================
+                GOLD BALANCE
+        ========================== -->
+
+        <div class="wallet-balance-card gold-balance">
+
+
+            <div class="wallet-coin gold-coin">
+
+                <i
+                    class="
+                        ri-money-dollar-circle-fill
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="wallet-balance-info">
+
+                <span>
+                    ADDED BALANCE
+                </span>
+
+                <strong id="addedBalance">
+                    ₹200
+                </strong>
+
+                <small>
+                    Used for joining matches
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+                WINNINGS BALANCE
+        ========================== -->
+
+        <div class="wallet-balance-card winnings-balance">
+
+
+            <div class="wallet-coin green-coin">
+
+                <i
+                    class="
+                        ri-money-rupee-circle-fill
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="wallet-balance-info">
+
+                <span>
+                    WINNINGS
+                </span>
+
+                <strong id="winningBalance">
+                    ₹50
+                </strong>
+
+                <small>
+                    Withdrawable balance
+                </small>
+
+            </div>
+
+
+            <div class="withdrawable-tag">
+
+                WITHDRAWABLE
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+                WITHDRAW BUTTON
+        ========================== -->
+
+        <button
+            class="withdraw-btn"
+            id="withdrawBtn"
+        >
+
+            <i
+                class="ri-bank-card-line"
+            ></i>
+
+            WITHDRAW WINNINGS
+
+
+        </button>
+
+
+        <p class="withdraw-note">
+
+            <i
+                class="ri-information-line"
+            ></i>
+
+            Only winnings can be withdrawn.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            TRANSACTION HEADER
+    ========================== -->
+
+    <section class="transaction-header">
+
+
+        <div>
+
+            <h2>
+                TRANSACTION HISTORY
+            </h2>
+
+            <p>
+                Your recent wallet activity
+            </p>
+
+        </div>
+
+
+        <button
+            id="transactionFilterBtn"
+            class="filter-btn"
+        >
+
+            <i class="ri-filter-3-line"></i>
+
+        </button>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            TRANSACTION FILTER
+    ========================== -->
+
+    <section
+        class="transaction-filter"
+        id="transactionFilter"
+    >
+
+
+        <button
+            class="filter-option active"
+            data-filter="all"
+        >
+
+            ALL
+
+        </button>
+
+
+        <button
+            class="filter-option"
+            data-filter="added"
+        >
+
+            ADDED
+
+        </button>
+
+
+        <button
+            class="filter-option"
+            data-filter="entry"
+        >
+
+            ENTRY
+
+        </button>
+
+
+        <button
+            class="filter-option"
+            data-filter="winning"
+        >
+
+            WINNINGS
+
+        </button>
+
+
+        <button
+            class="filter-option"
+            data-filter="withdraw"
+        >
+
+            WITHDRAW
+
+        </button>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            TRANSACTION LIST
+    ========================== -->
+
+    <main
+        class="transaction-list"
+        id="transactionList"
+    >
+
+    </main>
+
+
+
+    <!-- =========================
+            EMPTY STATE
+    ========================== -->
+
+    <section
+        class="empty-transaction"
+        id="emptyTransaction"
+    >
+
+
+        <div class="empty-icon">
+
+            <i class="ri-receipt-line"></i>
+
+        </div>
+
+
+        <h3>
+            NO TRANSACTIONS
+        </h3>
+
+
+        <p>
+            No transactions found in this category.
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            WITHDRAW MODAL
+    ========================== -->
+
+    <div
+        class="withdraw-modal"
+        id="withdrawModal"
+    >
+
+
+        <div class="withdraw-modal-box">
+
+
+            <div class="modal-top">
+
+
+                <div>
+
+                    <h2>
+                        WITHDRAW WINNINGS
+                    </h2>
+
+                    <p>
+                        Enter the amount you want to withdraw
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="closeWithdrawModal"
+                >
+
+                    <i class="ri-close-line"></i>
+
+                </button>
+
+
+            </div>
+
+
+
+            <div class="withdraw-balance-info">
+
+
+                <span>
+                    AVAILABLE TO WITHDRAW
+                </span>
+
+
+                <strong
+                    id="modalWinningBalance"
+                >
+
+                    ₹50
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="withdraw-input-container">
+
+
+                <label>
+
+                    WITHDRAW AMOUNT
+
+                </label>
+
+
+                <div class="withdraw-input-box">
+
+
+                    <span>
+                        ₹
+                    </span>
+
+
+                    <input
+                        type="number"
+                        id="withdrawAmount"
+                        placeholder="Enter amount"
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <button
+                id="confirmWithdraw"
+                class="confirm-withdraw-btn"
+            >
+
+                CONTINUE
+
+                <i
+                    class="ri-arrow-right-line"
+                ></i>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+            FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <a
+            href="home.html"
+            class="icon-container"
+        >
+
+            <i class="ri-home-8-line"></i>
+
+            <span>HOME</span>
+
+        </a>
+
+
+
+        <a
+            href="matches.html"
+            class="icon-container"
+        >
+
+            <i class="ri-trophy-line"></i>
+
+            <span>TOURNAMENTS</span>
+
+        </a>
+
+
+
+        <a
+            href="wallet.html"
+            class="
+                icon-container
+                active
+            "
+        >
+
+            <i class="ri-wallet-3-line"></i>
+
+            <span>WALLET</span>
+
+        </a>
+
+
+
+        <a
+            href="profile.html"
+            class="icon-container"
+        >
+
+            <i class="ri-account-circle-line"></i>
+
+            <span>PROFILE</span>
+
+        </a>
+
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="wallet.js"></script>
+
+
+</body>
+
+</html>
