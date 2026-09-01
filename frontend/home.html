@@ -298,6 +298,123 @@
       </section>
 
 
+     <!-- =========================================
+                MATCHES SECTION
+========================================= -->
+
+<section class="matches-section">
+
+    <!-- HEADER -->
+
+    <div class="matches-main-header">
+
+        <div class="matches-heading">
+
+            <div class="section-title-row">
+
+                <span class="section-line"></span>
+
+                <h2>MATCHES</h2>
+
+            </div>
+
+            <p>Join matches and win exciting rewards</p>
+
+        </div>
+
+
+        <a
+            href="matches.html"
+            class="view-all-matches"
+        >
+
+            VIEW ALL
+
+            <i class="ri-arrow-right-s-line"></i>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- MATCH STATUS TABS -->
+
+    <div class="match-tabs">
+
+
+        <!-- ONGOING -->
+
+        <button
+            class="match-tab active"
+            data-status="ongoing"
+        >
+
+            <span class="tab-dot live-dot"></span>
+
+            ONGOING
+
+        </button>
+
+
+
+        <!-- UPCOMING -->
+
+        <button
+            class="match-tab"
+            data-status="upcoming"
+        >
+
+            UPCOMING
+
+        </button>
+
+
+
+        <!-- COMPLETED -->
+
+        <button
+            class="match-tab"
+            data-status="completed"
+        >
+
+            COMPLETED
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- MATCH CARDS -->
+
+    <div
+        id="homeMatchesList"
+        class="matches-list"
+    >
+
+    </div>
+
+
+
+    <!-- SEE ALL MATCHES -->
+
+    <a
+        href="matches.html"
+        class="matches-see-all-btn"
+    >
+
+        SEE ALL MATCHES
+
+        <i class="ri-arrow-right-line"></i>
+
+    </a>
+
+
+</section>
+
+
         <!-- footer section started from here  -->
 
     <footer>
@@ -313,6 +430,11 @@
         </a>
 
         <a href="#" class="icon-container" >
+          <i class="ri-sword-line"></i>
+          <span>MY MATCHES</span>
+        </a>
+
+        <a href="#" class="icon-container" >
           <i class="ri-wallet-3-line"></i>
           <span>WALLET</span>
         </a>
@@ -325,6 +447,863 @@
     </footer>
 
     <script>
+
+        /* =========================================
+                MATCH DATA
+========================================= */
+
+const matchesData = [
+
+    /* =====================================
+                ONGOING MATCHES
+    ===================================== */
+
+    {
+        id: 1,
+
+        title: "SQUAD SURVIVAL",
+
+        mode: "Battle Royale • Squad",
+
+        status: "ongoing",
+
+        entry: "₹20",
+
+        time: "LIVE NOW",
+
+        map: "Bermuda",
+
+        perKill: "₹5",
+
+        booyah: "₹100",
+
+        joined: 12,
+
+        totalPlayers: 48
+    },
+
+
+    {
+        id: 2,
+
+        title: "BR RANK PUSH",
+
+        mode: "Battle Royale • Squad",
+
+        status: "ongoing",
+
+        entry: "₹15",
+
+        time: "LIVE NOW",
+
+        map: "Purgatory",
+
+        perKill: "₹4",
+
+        booyah: "₹120",
+
+        joined: 31,
+
+        totalPlayers: 48
+    },
+
+
+    {
+        id: 3,
+
+        title: "CLASH SQUAD PRO",
+
+        mode: "Clash Squad • 4v4",
+
+        status: "ongoing",
+
+        entry: "₹10",
+
+        time: "LIVE NOW",
+
+        map: "Random",
+
+        perKill: "₹0",
+
+        booyah: "₹150",
+
+        joined: 5,
+
+        totalPlayers: 8
+    },
+
+
+    {
+        id: 4,
+
+        title: "LONE WOLF DUEL",
+
+        mode: "Lone Wolf • 1v1",
+
+        status: "ongoing",
+
+        entry: "₹10",
+
+        time: "LIVE NOW",
+
+        map: "Iron Cage",
+
+        perKill: "₹0",
+
+        booyah: "₹80",
+
+        joined: 1,
+
+        totalPlayers: 2
+    },
+
+
+    /* =====================================
+                UPCOMING MATCHES
+    ===================================== */
+
+    {
+        id: 5,
+
+        title: "SQUAD SURVIVAL",
+
+        mode: "Battle Royale • Squad",
+
+        status: "upcoming",
+
+        entry: "₹25",
+
+        time: "7:30 PM",
+
+        map: "Bermuda",
+
+        perKill: "₹7",
+
+        booyah: "₹150",
+
+        joined: 20,
+
+        totalPlayers: 48
+    },
+
+
+    {
+        id: 6,
+
+        title: "HEADSHOT ONLY",
+
+        mode: "Clash Squad • Headshot",
+
+        status: "upcoming",
+
+        entry: "₹15",
+
+        time: "8:00 PM",
+
+        map: "Kalahari",
+
+        perKill: "₹10",
+
+        booyah: "₹120",
+
+        joined: 3,
+
+        totalPlayers: 8
+    },
+
+
+    {
+        id: 7,
+
+        title: "LONE WOLF 1V1",
+
+        mode: "Lone Wolf • 1v1",
+
+        status: "upcoming",
+
+        entry: "₹10",
+
+        time: "9:00 PM",
+
+        map: "Iron Cage",
+
+        perKill: "₹0",
+
+        booyah: "₹80",
+
+        joined: 0,
+
+        totalPlayers: 2
+    },
+
+
+    {
+        id: 8,
+
+        title: "LONE WOLF 2V2",
+
+        mode: "Lone Wolf • 2v2",
+
+        status: "upcoming",
+
+        entry: "₹20",
+
+        time: "10:00 PM",
+
+        map: "Iron Cage",
+
+        perKill: "₹0",
+
+        booyah: "₹150",
+
+        joined: 2,
+
+        totalPlayers: 4
+    },
+
+
+    {
+        id: 9,
+
+        title: "RUSH SQUAD",
+
+        mode: "Clash Squad • 4v4",
+
+        status: "upcoming",
+
+        entry: "₹20",
+
+        time: "Tomorrow",
+
+        map: "Random",
+
+        perKill: "₹5",
+
+        booyah: "₹130",
+
+        joined: 6,
+
+        totalPlayers: 8
+    },
+
+
+    /* =====================================
+                COMPLETED MATCHES
+    ===================================== */
+
+    {
+        id: 10,
+
+        title: "CS HEADSHOT CUP",
+
+        mode: "Clash Squad • Headshot",
+
+        status: "completed",
+
+        entry: "₹10",
+
+        time: "COMPLETED",
+
+        map: "Bermuda",
+
+        perKill: "₹5",
+
+        booyah: "₹100",
+
+        joined: 8,
+
+        totalPlayers: 8
+    },
+
+
+    {
+        id: 11,
+
+        title: "BR NIGHT WAR",
+
+        mode: "Battle Royale • Squad",
+
+        status: "completed",
+
+        entry: "₹15",
+
+        time: "COMPLETED",
+
+        map: "Purgatory",
+
+        perKill: "₹5",
+
+        booyah: "₹120",
+
+        joined: 48,
+
+        totalPlayers: 48
+    },
+
+
+    {
+        id: 12,
+
+        title: "LONE WOLF ARENA",
+
+        mode: "Lone Wolf • 1v1",
+
+        status: "completed",
+
+        entry: "₹20",
+
+        time: "COMPLETED",
+
+        map: "Iron Cage",
+
+        perKill: "₹0",
+
+        booyah: "₹150",
+
+        joined: 2,
+
+        totalPlayers: 2
+    }
+
+];
+
+
+/* =========================================
+            DEFAULT ACTIVE TAB
+========================================= */
+
+let activeMatchStatus = "ongoing";
+
+
+/* =========================================
+            RENDER MATCHES
+========================================= */
+
+function renderHomeMatches(){
+
+    const matchesList =
+
+        document.getElementById(
+            "homeMatchesList"
+        );
+
+
+    /* Filter by current status */
+
+    const filteredMatches =
+
+        matchesData.filter(
+
+            match =>
+
+                match.status ===
+                activeMatchStatus
+
+        );
+
+
+    /* Home page maximum 6 matches */
+
+    const matchesToShow =
+
+        filteredMatches.slice(
+            0,
+            6
+        );
+
+
+    /* Clear previous cards */
+
+    matchesList.innerHTML = "";
+
+
+    /* Create cards */
+
+    matchesToShow.forEach(match => {
+
+
+        /* Calculate progress */
+
+        const progressPercentage =
+
+            (
+                match.joined /
+                match.totalPlayers
+            )
+
+            * 100;
+
+
+        /* Button text */
+
+        let buttonText =
+
+            "JOIN MATCH";
+
+
+        if(
+            match.status ===
+            "completed"
+        ){
+
+            buttonText =
+                "COMPLETED";
+
+        }
+
+
+        /* Create card */
+
+        const matchCard = `
+
+            <div
+                class="match-card ${match.status}"
+            >
+
+
+                <!-- MATCH TOP -->
+
+                <div class="match-card-top">
+
+
+                    <div>
+
+
+                        <div class="match-title">
+
+                            ${match.title}
+
+                        </div>
+
+
+                        <div class="match-mode">
+
+                            ${match.mode}
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div
+                        class="
+                            match-status
+                            ${match.status}
+                        "
+                    >
+
+                        ${match.status.toUpperCase()}
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- MATCH INFO -->
+
+                <div class="match-info-row">
+
+
+                    <!-- ENTRY -->
+
+                    <div class="match-info">
+
+                        <span
+                            class="match-info-label"
+                        >
+
+                            ENTRY
+
+                        </span>
+
+
+                        <span
+                            class="match-info-value"
+                        >
+
+                            ${match.entry}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- TIME -->
+
+                    <div class="match-info">
+
+                        <span
+                            class="match-info-label"
+                        >
+
+                            TIME
+
+                        </span>
+
+
+                        <span
+                            class="match-info-value"
+                        >
+
+                            ${match.time}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- MAP -->
+
+                    <div class="match-info">
+
+                        <span
+                            class="match-info-label"
+                        >
+
+                            MAP
+
+                        </span>
+
+
+                        <span
+                            class="match-info-value"
+                        >
+
+                            ${match.map}
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REWARDS -->
+
+                <div class="match-reward-row">
+
+
+                    <div class="reward-item">
+
+                        <i
+                            class="
+                                ri-crosshair-2-line
+                            "
+                        ></i>
+
+
+                        <span>
+
+                            Per Kill:
+
+                            <strong>
+
+                                ${match.perKill}
+
+                            </strong>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="reward-item">
+
+                        <i
+                            class="
+                                ri-trophy-line
+                            "
+                        ></i>
+
+
+                        <span>
+
+                            Booyah:
+
+                            <strong>
+
+                                ${match.booyah}
+
+                            </strong>
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PLAYERS JOINED -->
+
+                <div
+                    class="
+                        match-player-section
+                    "
+                >
+
+
+                    <i
+                        class="
+                            ri-group-line
+                            player-joined-icon
+                        "
+                    ></i>
+
+
+
+                    <div
+                        class="player-count"
+                    >
+
+                        <span>
+
+                            ${match.joined}
+
+                        </span>
+
+                        /
+
+                        ${match.totalPlayers}
+
+                    </div>
+
+
+
+                    <!-- PROGRESS BAR -->
+
+                    <div
+                        class="
+                            player-progress
+                        "
+                    >
+
+                        <div
+
+                            class="
+                                player-progress-fill
+                            "
+
+                            style="
+                                width:
+                                ${progressPercentage}%;
+                            "
+
+                        ></div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div
+                    class="
+                        match-card-actions
+                    "
+                >
+
+
+                    <!-- VIEW DETAILS -->
+
+                    <a
+
+                        href="
+                            match-details.html
+                            ?id=${match.id}
+                        "
+
+                        class="
+                            match-details-btn
+                        "
+
+                    >
+
+                        VIEW DETAILS
+
+                        <i
+                            class="
+                                ri-arrow-right-line
+                            "
+                        ></i>
+
+                    </a>
+
+
+
+                    <!-- JOIN MATCH -->
+
+                    <button
+
+                        class="
+                            match-join-btn
+                        "
+
+                        data-match-id="
+                            ${match.id}
+                        "
+
+                    >
+
+                        ${buttonText}
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+        `;
+
+
+        /* Add card */
+
+        matchesList.insertAdjacentHTML(
+
+            "beforeend",
+
+            matchCard
+
+        );
+
+
+    });
+
+}
+
+
+/* =========================================
+                TAB FUNCTION
+========================================= */
+
+const matchTabs =
+
+    document.querySelectorAll(
+        ".match-tab"
+    );
+
+
+matchTabs.forEach(tab => {
+
+
+    tab.addEventListener(
+
+        "click",
+
+        function(){
+
+
+            /* Remove old active */
+
+            matchTabs.forEach(item => {
+
+                item.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+            /* Add active */
+
+            this.classList.add(
+                "active"
+            );
+
+
+            /* Change status */
+
+            activeMatchStatus =
+
+                this.dataset.status;
+
+
+            /* Render matches */
+
+            renderHomeMatches();
+
+
+        }
+
+    );
+
+
+});
+
+
+/* =========================================
+                JOIN MATCH CLICK
+========================================= */
+
+document.addEventListener(
+
+    "click",
+
+    function(event){
+
+
+        if(
+
+            event.target.classList.contains(
+                "match-join-btn"
+            )
+
+        ){
+
+
+            const matchId =
+
+                event.target.dataset.matchId;
+
+
+            console.log(
+
+                "Joining Match ID:",
+
+                matchId
+
+            );
+
+
+            /*
+                Future backend integration:
+
+                POST /api/matches/join
+
+                Send:
+                matchId
+                userId
+            */
+
+
+        }
+
+
+    }
+
+);
+
+
+/* =========================================
+                INITIAL LOAD
+========================================= */
+
+renderHomeMatches();
 
       /* =========================
    HERO IMAGE SLIDER

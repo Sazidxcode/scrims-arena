@@ -16,7 +16,10 @@ body {
   width: 100%;
   position: fixed;
   top: 0px;
-  background-color: rgba(0, 0, 0, 0.774);
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 199;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -43,7 +46,7 @@ body {
   padding: 0;
 }
 .coin-1 i {
-  color: rgb(209, 209, 19);
+  color: #ffd000;
   font-size: 32px;
 }
 .coin-1 span {
@@ -57,18 +60,7 @@ body {
   font-size: 28px;
 }
 
-footer {
-  position: fixed;
-  bottom: 0px;
-  height: 80px;
-  width: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-}
+
 
 /* ================================
         HERO SECTION
@@ -719,7 +711,7 @@ footer {
 
     color: rgba(255,255,255,0.68);
 
-    font-size: 8px;
+    font-size: 7px;
 
     line-height: 1.4;
 
@@ -882,7 +874,838 @@ footer {
 
 }
 
+/* =========================================
+                MATCHES SECTION
+========================================= */
+
+.matches-section{
+
+    width: 100%;
+
+    padding: 20px 16px 110px;
+
+    background: #0b0b0b;
+
+    color: white;
+
+}
+
+
+/* =========================================
+                HEADER
+========================================= */
+
+.matches-main-header{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 16px;
+
+}
+
+
+.section-title-row{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.section-line{
+
+    width: 3px;
+
+    height: 18px;
+
+    border-radius: 10px;
+
+    background: #ffd000;
+
+    box-shadow:
+
+        0 0 8px
+        rgba(255,208,0,0.4);
+
+}
+
+
+.matches-heading h2{
+
+    margin: 0;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+.matches-heading p{
+
+    margin: 4px 0 0;
+
+    color: #888;
+
+    font-size: 9px;
+
+}
+
+
+.view-all-matches{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 2px;
+
+    color: #ffd000;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+.view-all-matches i{
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================
+                STATUS TABS
+========================================= */
+
+.match-tabs{
+
+    width: 100%;
+
+    height: 40px;
+
+    display: flex;
+
+    padding: 3px;
+
+    margin-bottom: 14px;
+
+    border-radius: 9px;
+
+    background: #151515;
+
+    border:
+
+        1px solid
+        rgba(255,255,255,0.06);
+
+}
+
+
+.match-tab{
+
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #777;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition:
+
+        0.25s ease;
+
+}
+
+
+.match-tab.active{
+
+    color: white;
+
+    background: #242424;
+
+    box-shadow:
+
+        0 2px 8px
+        rgba(0,0,0,0.4);
+
+}
+
+
+.match-tab:active{
+
+    transform: scale(0.96);
+
+}
+
+
+/* =========================================
+                LIVE DOT
+========================================= */
+
+.tab-dot{
+
+    display: inline-block;
+
+    width: 5px;
+
+    height: 5px;
+
+    margin-right: 4px;
+
+    border-radius: 50%;
+
+}
+
+
+.live-dot{
+
+    background: #ff4d45;
+
+    box-shadow:
+
+        0 0 7px
+        rgba(255,77,69,0.8);
+
+    animation:
+
+        livePulse
+        1.2s
+        infinite;
+
+}
+
+
+@keyframes livePulse{
+
+    0%{
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+
+    50%{
+
+        opacity: 0.35;
+
+        transform: scale(0.75);
+
+    }
+
+
+    100%{
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+                MATCH LIST
+========================================= */
+
+.matches-list{
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+
+}
+
+
+/* =========================================
+                MATCH CARD
+========================================= */
+
+.match-card{
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #191919,
+            #101010
+        );
+
+    border:
+
+        1px solid
+        rgba(255,255,255,0.07);
+
+    overflow: hidden;
+
+}
+
+
+/* Yellow background glow */
+
+.match-card::before{
+
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+
+    height: 150px;
+
+    top: -70px;
+
+    right: -60px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,208,0,0.10),
+            transparent 70%
+        );
+
+}
+
+
+/* =========================================
+                CARD TOP
+========================================= */
+
+.match-card-top{
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+}
+
+
+.match-title{
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+.match-mode{
+
+    margin-top: 4px;
+
+    color: #888;
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================
+                STATUS
+========================================= */
+
+.match-status{
+
+    padding: 5px 8px;
+
+    border-radius: 5px;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+}
+
+
+.match-status.ongoing{
+
+    color: #ff5c55;
+
+    background:
+
+        rgba(255,70,60,0.10);
+
+}
+
+
+.match-status.upcoming{
+
+    color: #ffd000;
+
+    background:
+
+        rgba(255,208,0,0.10);
+
+}
+
+
+.match-status.completed{
+
+    color: #999;
+
+    background:
+
+        rgba(255,255,255,0.06);
+
+}
+
+
+/* =========================================
+                MATCH INFO
+========================================= */
+
+.match-info-row{
+
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+
+        1fr
+        1.4fr
+        1fr;
+
+    gap: 7px;
+
+    margin-top: 15px;
+
+}
+
+
+.match-info{
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.match-info-label{
+
+    color: #666;
+
+    font-size: 7px;
+
+}
+
+
+.match-info-value{
+
+    color: #e8e8e8;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+                REWARDS
+========================================= */
+
+.match-reward-row{
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    gap: 16px;
+
+    margin-top: 12px;
+
+    padding-top: 10px;
+
+    border-top:
+
+        1px solid
+        rgba(255,255,255,0.06);
+
+}
+
+
+.reward-item{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #aaa;
+
+    font-size: 8px;
+
+}
+
+
+.reward-item i{
+
+    color: #ffd000;
+
+    font-size: 14px;
+
+}
+
+
+.reward-item strong{
+
+    color: white;
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================
+            PLAYERS JOINED
+========================================= */
+
+.match-player-section{
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 12px;
+
+    padding-top: 10px;
+
+    border-top:
+
+        1px solid
+        rgba(255,255,255,0.06);
+
+}
+
+
+/* Player Icon */
+
+.player-joined-icon{
+
+    color: #888;
+
+    font-size: 15px;
+
+}
+
+
+/* Player Count */
+
+.player-count{
+
+    min-width: 36px;
+
+    color: #aaa;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+}
+
+
+.player-count span{
+
+    color: #ffd000;
+
+    font-weight: 900;
+
+}
+
+
+/* Progress Bar */
+
+.player-progress{
+
+    flex: 1;
+
+    height: 6px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+
+        rgba(255,255,255,0.08);
+
+}
+
+
+/* Progress Fill */
+
+.player-progress-fill{
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #ffd000,
+            #ff9d00
+        );
+
+    box-shadow:
+
+        0 0 8px
+        rgba(255,208,0,0.45);
+
+    transition:
+
+        width
+        0.6s
+        ease;
+
+}
+
+
+/* =========================================
+                CARD ACTIONS
+========================================= */
+
+.match-card-actions{
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 13px;
+
+}
+
+
+.match-details-btn{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    color: #aaa;
+
+    text-decoration: none;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+}
+
+
+.match-details-btn:active{
+
+    color: #ffd000;
+
+}
+
+
+.match-details-btn i{
+
+    color: #ffd000;
+
+    font-size: 14px;
+
+}
+
+
+/* Join Button */
+
+.match-join-btn{
+
+    height: 29px;
+
+    padding: 0 14px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #ffd000;
+
+    color: #111;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 3px 10px
+        rgba(255,208,0,0.15);
+
+}
+
+
+.match-join-btn:active{
+
+    transform: scale(0.94);
+
+}
+
+
+/* Completed Match Button */
+
+.match-card.completed .match-join-btn{
+
+    background: #242424;
+
+    color: #777;
+
+}
+
+
+/* =========================================
+                SEE ALL
+========================================= */
+
+.matches-see-all-btn{
+
+    width: 100%;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    margin-top: 16px;
+
+    border-radius: 8px;
+
+    color: #ffd000;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    border:
+
+        1px solid
+        rgba(255,208,0,0.25);
+
+    background:
+
+        rgba(255,208,0,0.04);
+
+}
+
+
+.matches-see-all-btn:active{
+
+    transform: scale(0.98);
+
+}
+
+
+.matches-see-all-btn i{
+
+    font-size: 16px;
+
+}
+
+
 /* // footer started from here  */
+
+
+footer {
+  position: fixed;
+  bottom: 0px;
+  height: 80px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between ;
+  padding: 0px 10px;
+  align-items: center;
+  z-index: 199;
+}
 
 .icon-container {
   flex-direction: column;
@@ -892,11 +1715,11 @@ footer {
   text-decoration: none;
 }
 .icon-container i {
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 100;
 }
 .icon-container span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
 }
 
