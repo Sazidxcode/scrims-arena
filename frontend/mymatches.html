@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Matches - Scrims Arena</title>
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="mymatches.css"
+    >
+
+
+    <!-- Remix Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+            NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+
+        <img
+            src="image/logo.png"
+            alt="Scrims Arena"
+        >
+
+
+        <div class="coins">
+
+
+            <div class="coin coin-1">
+
+                <i class="ri-money-dollar-circle-fill"></i>
+
+                <span id="coinBalance">
+                    250
+                </span>
+
+            </div>
+
+
+            <i
+                class="
+                    ri-wallet-line
+                    wallet
+                "
+            ></i>
+
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =========================
+            PAGE HEADER
+    ========================== -->
+
+    <section class="mymatches-header">
+
+
+        <div class="header-title">
+
+            <div class="title-row">
+
+                <span class="title-line"></span>
+
+                <h1>MY MATCHES</h1>
+
+            </div>
+
+
+            <p>
+                Track your matches and results
+            </p>
+
+
+        </div>
+
+
+        <div class="joined-count-box">
+
+            <i class="ri-gamepad-line"></i>
+
+            <div>
+
+                <span id="totalMyMatches">
+                    0
+                </span>
+
+                <small>
+                    MATCHES
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            STATUS TABS
+    ========================== -->
+
+    <section class="match-tabs-container">
+
+
+        <button
+            class="
+                match-tab
+                active
+            "
+            data-status="upcoming"
+        >
+
+            UPCOMING
+
+            <span
+                class="tab-count"
+                id="upcomingCount"
+            >
+                0
+            </span>
+
+        </button>
+
+
+
+        <button
+            class="match-tab"
+            data-status="ongoing"
+        >
+
+            <span class="live-dot"></span>
+
+            ONGOING
+
+            <span
+                class="tab-count"
+                id="ongoingCount"
+            >
+                0
+            </span>
+
+        </button>
+
+
+
+        <button
+            class="match-tab"
+            data-status="completed"
+        >
+
+            HISTORY
+
+            <span
+                class="tab-count"
+                id="completedCount"
+            >
+                0
+            </span>
+
+        </button>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            LIST TITLE
+    ========================== -->
+
+    <section class="list-header">
+
+
+        <div>
+
+            <h3 id="matchListTitle">
+                UPCOMING MATCHES
+            </h3>
+
+            <p id="matchListDescription">
+                Matches you have already joined
+            </p>
+
+        </div>
+
+
+        <span id="currentTime"></span>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            MATCH LIST
+    ========================== -->
+
+    <main
+        class="mymatches-list"
+        id="myMatchesList"
+    >
+
+    </main>
+
+
+
+    <!-- =========================
+            EMPTY STATE
+    ========================== -->
+
+    <section
+        class="empty-state"
+        id="emptyState"
+    >
+
+
+        <div class="empty-icon">
+
+            <i class="ri-gamepad-line"></i>
+
+        </div>
+
+
+        <h3>
+            NO MATCHES FOUND
+        </h3>
+
+
+        <p id="emptyText">
+            You have not joined any matches yet.
+        </p>
+
+
+        <a
+            href="matches.html"
+            class="explore-matches-btn"
+        >
+
+            EXPLORE MATCHES
+
+            <i class="ri-arrow-right-line"></i>
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- =========================
+            FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <!-- HOME -->
+
+        <a
+            href="home.html"
+            class="icon-container"
+        >
+
+            <i class="ri-home-8-line"></i>
+
+            <span>HOME</span>
+
+        </a>
+
+
+
+        <!-- TOURNAMENTS -->
+
+        <a
+            href="matches.html"
+            class="icon-container"
+        >
+
+            <i class="ri-trophy-line"></i>
+
+            <span>TOURNAMENTS</span>
+
+        </a>
+
+
+
+        <!-- MY MATCHES -->
+
+        <a
+            href="mymatches.html"
+            class="
+                icon-container
+                active
+            "
+        >
+
+            <i class="ri-sword-line"></i>
+
+            <span>MY MATCHES</span>
+
+        </a>
+
+
+
+        <!-- WALLET -->
+
+        <a
+            href="#"
+            class="icon-container"
+        >
+
+            <i class="ri-wallet-3-line"></i>
+
+            <span>WALLET</span>
+
+        </a>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="#"
+            class="icon-container"
+        >
+
+            <i class="ri-account-circle-line"></i>
+
+            <span>PROFILE</span>
+
+        </a>
+
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="mymatches.js"></script>
+
+
+</body>
+
+</html>
